@@ -1,0 +1,53 @@
+{
+  "skill_name": "systems-architect",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to build a LinkedIn-like social network. It's just me and one other developer. We have $200/month budget. What tech stack should we use?",
+      "expected_output": "Should recommend managed services (Strapi/Supabase) over custom build. Should give concrete costs. Should NOT recommend Kubernetes, microservices, or custom auth. Should include migration path for when UGC grows. Should ask clarifying questions about stage/timeline but still give an opinionated recommendation.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We're spending $4,000/month on Claude API calls for our RAG chatbot. 80% of queries are simple FAQ-type questions. How do I reduce costs?",
+      "expected_output": "Should recommend model routing (cheap model for simple queries, expensive for complex). Should mention semantic caching. Should suggest specific cheaper models (Haiku, Gemini Flash, DeepSeek V3) with prices. Should recommend prompt caching. Should give concrete cost reduction estimate. Should NOT just say 'use a cheaper model' without specifics.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "My CTO wants us to move from our Django monolith to microservices. We have 8 engineers and 50K users. Is this the right call?",
+      "expected_output": "Should push back against microservices at this scale. Should recommend modular monolith instead. Should cite Shopify/Zerodha examples. Should explain Conway's Law. Should give specific criteria for when microservices make sense. Should be opinionated and decisive, not wishy-washy.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I need to choose between self-hosting Llama 4 vs using Claude API for my AI features. We process about 2M tokens per day. What should I do?",
+      "expected_output": "Should calculate API cost (~$6-15/day for Claude Sonnet at 2M tokens). Should compare against self-hosting cost ($3,000-7,000/month for GPU). Should strongly recommend API at this volume. Should mention break-even point (~10M tokens/day). Should factor in ML engineering time for self-hosting. Should suggest open source alternatives via API (Groq, Together) as middle ground.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "We have a $3,000/month total budget for our AI startup. We need: hosting, database, AI model APIs, observability, and auth. How should we allocate this?",
+      "expected_output": "Should provide a concrete allocation breakdown with dollar amounts. Should use the budget allocation template. Should keep 10-20% unallocated buffer. Should recommend specific services at each price point. Should ask about product stage but provide a default recommendation. Should NOT exceed the budget.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "What AI model should I use for classifying customer support tickets into categories? We get about 10,000 tickets per day.",
+      "expected_output": "Should recommend cheapest capable model (DeepSeek V3, Gemini Flash-Lite, or Haiku). Should NOT recommend Opus or GPT-4.1 for classification. Should calculate daily cost. Should recommend temperature=0. Should mention structured outputs/JSON mode. Should suggest building an eval suite with golden examples.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Should I use MongoDB or Postgres for my new SaaS product? The data has nested objects and varies per customer.",
+      "expected_output": "Should recommend Postgres with JSONB. Should explain that Postgres handles flexible schemas via JSONB while providing SQL benefits. Should cite the 'Postgres for everything' principle. Should mention when MongoDB actually makes sense (massive horizontal sharding). Should be opinionated: 'Use Postgres.'",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "I'm building a real-time collaborative document editor. 2 engineers, pre-launch. What's the architecture?",
+      "expected_output": "Should recommend a managed real-time service (Supabase Realtime, or Liveblocks, or Yjs with simple backend). Should NOT recommend building custom CRDT implementation or WebSocket infrastructure from scratch at this stage. Should suggest concrete tech choices with costs. Should include migration path.",
+      "files": []
+    }
+  ]
+}
