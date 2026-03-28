@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/anthropics/claude-code"><img src="https://img.shields.io/badge/Claude_Code-skill-blueviolet?style=flat-square" alt="Claude Code Skill"/></a>
-  <img src="https://img.shields.io/badge/domains-9_covered-f76b1c?style=flat-square" alt="9 Domains"/>
+  <img src="https://img.shields.io/badge/domains-10_covered-f76b1c?style=flat-square" alt="10 Domains"/>
   <img src="https://img.shields.io/badge/principles-30_battle--tested-3178c6?style=flat-square" alt="30 Principles"/>
   <img src="https://img.shields.io/badge/models-40%2B_tracked-e535ab?style=flat-square" alt="40+ Models"/>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT"/></a>
@@ -115,9 +115,10 @@ Done. Say *"what tech stack should I use"* or type `/architect` and it activates
   D7  ░░  Resource Allocation     Budget templates. Team allocation.
   D8  ░░  Open Source Models      Qwen, GLM, Kimi, Phi-4, Gemma, etc.
   D9  ░░  Battle-Tested Principles 30 from Zerodha, Hevo, Shopify, Reddit.
+  D10 ░░  Building with Claude Code  Block-by-block execution workflow.
 
   ─────────────────────────────────────────────────────────────
-  Doesn't lecture on all 9. Identifies YOUR question's domain
+  Doesn't lecture on all 10. Identifies YOUR question's domain
   and goes deep there. Opinionated. Cost-specific.
 ```
 

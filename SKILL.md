@@ -762,6 +762,192 @@ For full principles with citations:
 
 ---
 
+## DOMAIN 10: BUILDING WITH CLAUDE CODE — THE WORKFLOW
+
+This domain covers HOW to use Claude Code (or any AI coding tool) to actually build a project. Architecture decisions are useless if you can't execute. This is the execution playbook.
+
+### Phase 1: Understand Before You Build
+
+Before writing a single line, use Claude Code to deeply understand the codebase or problem space.
+
+```
+Step 1: Map the territory
+├── "What does this codebase do? Walk me through the architecture."
+├── "Show me the entry points — where does a request start and end?"
+├── "What are the main modules and how do they connect?"
+└── "What database schema exists? Show me the models/migrations."
+
+Step 2: Identify patterns
+├── "How is auth handled? Show me the auth flow."
+├── "How are API routes organized? Show me one complete endpoint."
+├── "What's the testing pattern? Show me a representative test."
+└── "Where are the config files? How are env vars managed?"
+
+Step 3: Find the pain
+├── "What looks fragile or over-complex?"
+├── "Are there any TODO/FIXME/HACK comments?"
+├── "What has no tests?"
+└── "What's the most-changed file in git history?"
+```
+
+The rule: **Read 10x more than you write in the first session.** Claude Code's Glob, Grep, and Read tools are free. Use them aggressively before touching anything.
+
+### Phase 2: Decompose Into Modules
+
+Every project — no matter how large — is a tree of small, independent modules. Decompose before building.
+
+```
+Project
+├── Module 1: Data Layer (schema, models, migrations)
+│   ├── Block 1a: Core tables/models
+│   ├── Block 1b: Relationships and indexes
+│   └── Block 1c: Seed data and fixtures
+│
+├── Module 2: Auth (signup, login, sessions, permissions)
+│   ├── Block 2a: User model + password hashing
+│   ├── Block 2b: Login/signup endpoints
+│   └── Block 2c: Middleware + route protection
+│
+├── Module 3: Core API (the main business logic)
+│   ├── Block 3a: CRUD for primary resource
+│   ├── Block 3b: Business rules and validation
+│   └── Block 3c: Error handling and edge cases
+│
+├── Module 4: Frontend (UI that consumes the API)
+│   ├── Block 4a: Layout + navigation shell
+│   ├── Block 4b: Core feature pages
+│   └── Block 4c: Forms and user interactions
+│
+└── Module 5: Ops (deployment, monitoring, CI/CD)
+    ├── Block 5a: Dockerfile / deploy config
+    ├── Block 5b: Environment management
+    └── Block 5c: Health checks and monitoring
+```
+
+### Phase 3: Build Block by Block
+
+The workflow for each block:
+
+```
+For each block:
+1. SCOPE   → "I want to build [block]. Here's what it needs to do: [spec]"
+2. PLAN    → "Before coding, show me your plan. What files will you create/modify?"
+3. BUILD   → "Build it. Write the code."
+4. TEST    → "Write tests for what you just built. Run them."
+5. VERIFY  → "Show me the final state. What changed? Does it integrate with existing code?"
+6. COMMIT  → "Commit with a descriptive message."
+```
+
+### The Golden Rules of Block-by-Block Building
+
+**Rule 1: One block per conversation turn.**
+Don't ask Claude to build the entire auth system in one message. Ask it to build the user model first. Then the login endpoint. Then the middleware. Each block should be small enough to review in under 2 minutes.
+
+**Rule 2: Always start with the data layer.**
+Models/schema first. API endpoints second. Frontend third. This order prevents the #1 cause of rewrites: realizing your data model is wrong after building 3 pages of UI.
+
+**Rule 3: Build the happy path first, edge cases second.**
+Get the core flow working end-to-end before handling errors, validation, and edge cases. A working demo with no error handling is more valuable than perfect error handling with no demo.
+
+**Rule 4: Test each block before building the next.**
+Don't build blocks 1-5 and then discover block 2 is broken. Verify each block works before moving on. "Run the tests" or "show me it works" after every block.
+
+**Rule 5: Use Plan Mode for non-trivial blocks.**
+For anything touching 3+ files or requiring architectural decisions, ask Claude to plan first. "Before you code this, show me what files you'll create, what the data flow looks like, and any tradeoffs."
+
+**Rule 6: Commit after every working block.**
+Small, descriptive commits. Never accumulate 500 lines of uncommitted changes. If something breaks, you can revert to the last working block.
+
+### Prompt Patterns That Work
+
+#### Understanding a codebase
+```
+"I just cloned [repo]. I've never seen this codebase before.
+Walk me through the architecture — what are the main modules,
+how do they connect, and what does the data flow look like?"
+```
+
+#### Starting a new feature
+```
+"I need to add [feature]. Before coding:
+1. What existing modules does this touch?
+2. What new files/modules do we need?
+3. What's the dependency order — what do we build first?
+4. Break it into blocks I can build one at a time."
+```
+
+#### Building a block
+```
+"Build block [N]: [description].
+It should:
+- [requirement 1]
+- [requirement 2]
+- [requirement 3]
+Write the code, then write a test that proves it works."
+```
+
+#### Debugging
+```
+"[Error message]. Before fixing:
+1. What's the root cause?
+2. What are the possible fixes?
+3. Which fix is simplest and least likely to break other things?
+Then fix it."
+```
+
+#### Refactoring
+```
+"This [file/module] is getting complex. Before refactoring:
+1. What are the responsibilities mixed together?
+2. How would you split them?
+3. Show me the plan before changing anything."
+```
+
+### Anti-Patterns to Avoid
+
+| Anti-Pattern | Why It Fails | Do This Instead |
+|-------------|-------------|-----------------|
+| "Build me the entire app" | Too many decisions at once, impossible to review, hard to debug | Break into modules → blocks → build one at a time |
+| Coding without reading first | You'll duplicate existing patterns or break conventions | Read the codebase structure first, ask about patterns |
+| Building frontend before backend | UI built on assumptions about API shape, guaranteed rewrites | Data model → API → Frontend. Always. |
+| Skipping tests | "It works on my machine" until it doesn't | Test each block. Catch bugs when they're 1 block old, not 10. |
+| Giant commits | Can't revert, can't bisect, can't review | Commit after every working block. Small, descriptive messages. |
+| Not using Plan Mode | Complex changes without a plan lead to spaghetti | Plan Mode for anything touching 3+ files |
+| Ignoring Claude's questions | Claude asks for clarification for a reason | Answer the questions. Ambiguity → wrong code → rewrites. |
+
+### The Session Structure
+
+A productive Claude Code session follows this arc:
+
+```
+Session Start (5 min)
+├── "Here's what I want to accomplish today: [goal]"
+├── "Here's the current state: [context]"
+└── "Let's break this into blocks: [decomposition]"
+
+Building Phase (bulk of session)
+├── Block 1: Build → Test → Commit
+├── Block 2: Build → Test → Commit
+├── Block 3: Build → Test → Commit
+└── ...
+
+Session End (5 min)
+├── "Show me what we built today. What's the current state?"
+├── "What's left to do? What should we tackle next session?"
+└── "Any technical debt we created that we should track?"
+```
+
+### Scaling the Workflow
+
+| Project Size | Approach |
+|-------------|----------|
+| **Small** (1-3 files) | Single session. Build it all. |
+| **Medium** (5-15 files) | 2-3 sessions. Module per session. |
+| **Large** (15-50 files) | Plan session first (architecture + decomposition), then 1 module per session. |
+| **Very large** (50+ files) | Plan session → multiple module sessions → integration session → testing session. Use TodoWrite to track. |
+
+---
+
 ## REFERENCE DATA
 
 For current pricing data across AI models, infrastructure, vector databases, MLOps tools, and GPU providers, consult:
